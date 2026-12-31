@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arabic Text Tools</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 30px 16px;
+  background: #f5f2eb;
+  color: #252525;
+  font-family: Arial, sans-serif;
+}
+main {
+  max-width: 720px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+}
+h1 { margin-top: 0; }
+textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 16px;
+  font-size: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  resize: vertical;
+}
+#input { direction: rtl; text-align: right; }
+button {
+  padding: 12px 16px;
+  margin: 8px 4px 8px 0;
+  border: 0;
+  border-radius: 8px;
+  background: #354d40;
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: #23382d; }
+#output { direction: rtl; text-align: right; }
+.stats {
+  margin: 16px 0;
+  padding: 14px;
+  background: #f5f2eb;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Arabic Text Tools</h1>
+<p>Простой инструмент для работы с арабским текстом.</p>
+
+<textarea id="input" placeholder="أدخل النص العربي هنا..."></textarea>
+
+<div class="stats" id="stats">
+Символов: 0 | Слов: 0
+</div>
+
+<button onclick="cleanText()">Очистить пробелы</button>
+<button onclick="removeDiacritics()">Убрать огласовки</button>
+<button onclick="copyText()">Копировать результат</button>
+
+<h3>Результат</h3>
+<textarea id="output" readonly></textarea>
+</main>
+
+<script>
+const input = document.getElementById("input");
+const output = document.getElementById("output");
+const stats = document.getElementById("stats");
+
+input.addEventListener("input", updateStats);
+
+function updateStats() {
+  const text = input.value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  stats.textContent =
+    `Символов: ${text.length} | Слов: ${words}`;
+}
+
+function cleanText() {
+  output.value = input.value.trim().replace(/\s+/g, " ");
+}
+
+function removeDiacritics() {
+  output.value = input.value.replace(/[\u064B-\u065F\u0670]/g, "");
+}
+
+function copyText() {
+  navigator.clipboard.writeText(output.value);
+}
+</script>
+</body>
+</html>
